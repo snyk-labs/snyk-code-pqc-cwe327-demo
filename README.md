@@ -18,6 +18,27 @@ that Snyk Code reports as low-severity CWE-327 findings (rule
 snyk code test
 ```
 
+## Expected results
+
+Snyk Code should report **5 issues, all Low severity**, all from rule
+`python/NonPqcEncryption` (CWE-327), one per function in `keytool/keys.py`:
+
+| Line | Function | Finding |
+|---|---|---|
+| 9 | `rsa_key` | RSA key below 3072 bits |
+| 14 | `ec_key` | Curve other than P-384/P-521 |
+| 19 | `dsa_key` | DSA |
+| 24 | `eddsa_key` | EdDSA |
+| 29 | `dh_parameters` | Diffie-Hellman below 3072 bits |
+
+There should be no Medium or High findings. Line numbers may shift if the file
+is edited. To see the raw output, run `snyk code test --json`. Findings appear
+as level `note` in SARIF, which Snyk shows as Low.
+
+Last verified with Snyk CLI 1.1308.3 (December 2026). Rule names and severities
+can change as Snyk Code updates, so treat this as a guide rather than a
+guarantee.
+
 ## Run it
 
 ```bash

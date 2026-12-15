@@ -4,6 +4,8 @@ A tiny CLI that generates key pairs. It deliberately uses algorithms and sizes
 that Snyk Code reports as low-severity CWE-327 findings (rule
 `python/NonPqcEncryption`), and is otherwise written to scan clean.
 
+This repository is closed to public contributions.
+
 | Category | Where |
 |---|---|
 | RSA below 3072 bits | `keytool/keys.py` `rsa_key` |
